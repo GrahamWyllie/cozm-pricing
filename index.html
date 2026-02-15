@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cozm | Pricing That Makes Sense</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #40AEBC;
+            --primary-dark: #2d8a96;
+            --accent: #faaf00;
+            --bg-dark: #0a0f1a;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.07);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --border: rgba(255, 255, 255, 0.08);
+            --gradient-1: linear-gradient(135deg, #0a0f1a 0%, #0f1928 50%, #0a0f1a 100%);
+            --gradient-accent: linear-gradient(135deg, #40AEBC, #2d8a96);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            background: rgba(10, 15, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 640px;
+            line-height: 1.7;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 5rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(64, 174, 188, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .section-title {
+            font-size: clamp(2.5rem, 5.5vw, 4rem);
+            max-width: 900px;
+        }
+
+        .hero .section-subtitle {
+            margin: 0 auto 3rem;
+            font-size: 1.25rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+
+        .highlight-gold {
+            color: var(--accent);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .hero-stat .label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(64, 174, 188, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, border-color 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+        }
+
+        /* Pricing Calculator */
+        .calculator-section {
+            background: var(--gradient-1);
+        }
+
+        .calculator-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-top: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .slider-group {
+            margin-bottom: 2.5rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.75rem;
+        }
+
+        .slider-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .slider-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(64, 174, 188, 0.4);
+            transition: transform 0.2s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 10px rgba(64, 174, 188, 0.4);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .comparison-card {
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comparison-card.cozm {
+            background: linear-gradient(135deg, rgba(64, 174, 188, 0.12), rgba(64, 174, 188, 0.04));
+            border: 1px solid rgba(64, 174, 188, 0.25);
+        }
+
+        .comparison-card.traditional {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+        }
+
+        .comparison-card .provider-name {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .comparison-card.cozm .provider-name {
+            color: var(--primary);
+        }
+
+        .comparison-card.traditional .provider-name {
+            color: var(--text-muted);
+        }
+
+        .comparison-card .total-cost {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .comparison-card.cozm .total-cost {
+            color: var(--primary);
+        }
+
+        .comparison-card.traditional .total-cost {
+            color: var(--text-secondary);
+        }
+
+        .comparison-card .per-app {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .comparison-card .cost-breakdown {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            text-align: left;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .savings-banner {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(250, 175, 0, 0.1), rgba(250, 175, 0, 0.03));
+            border: 1px solid rgba(250, 175, 0, 0.2);
+            text-align: center;
+        }
+
+        .savings-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .savings-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .savings-percent {
+            display: inline-block;
+            background: rgba(250, 175, 0, 0.15);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+        }
+
+        /* Value Props */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        .value-card:hover {
+            border-color: rgba(64, 174, 188, 0.3);
+            background: var(--bg-card-hover);
+        }
+
+        .value-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(64, 174, 188, 0.15), rgba(64, 174, 188, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+            color: var(--primary);
+        }
+
+        .value-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .value-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* How It Works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin: 0 auto 1.25rem;
+            color: white;
+        }
+
+        .step h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Procurement Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .benefit-check {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(64, 174, 188, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .benefit-item h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .benefit-item p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Comparison Table */
+        .comparison-table-wrapper {
+            margin-top: 3rem;
+            overflow-x: auto;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table thead th {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .comparison-table thead th:nth-child(2) {
+            color: var(--primary);
+        }
+
+        .comparison-table td:nth-child(2) {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .comparison-table td:nth-child(3) {
+            color: var(--text-secondary);
+        }
+
+        .comparison-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .check-icon {
+            color: var(--primary);
+        }
+
+        .cross-icon {
+            color: rgba(255, 100, 100, 0.6);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(64, 174, 188, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-section .section-title {
+            margin-bottom: 1rem;
+        }
+
+        .cta-section .section-subtitle {
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 4rem 1.25rem;
+            }
+
+            .calculator-wrapper {
+                padding: 1.5rem;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+        }
+
+        /* Animated line accent */
+        .accent-line {
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .accent-line.center {
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><span>the</span>Cozm</div>
+        <ul class="nav-links">
+            <li><a href="#calculator">Pricing</a></li>
+            <li><a href="#why-cozm">Why Cozm</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#compare">Compare</a></li>
+            <li><a href="#contact">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="section-label">Downstream Travel Compliance</div>
+        <h1 class="section-title">
+            Cut your compliance costs by <span class="highlight-gold">up to 60%</span> without compromising quality
+        </h1>
+        <p class="section-subtitle">
+            The Cozm automates PWN, A1, and COC applications at a fraction of the cost of traditional providers. Purpose-built technology that delivers faster, more accurate filings&mdash;at a price that transforms your compliance budget.
+        </p>
+        <div class="cta-group">
+            <a href="#calculator" class="btn-primary">See Your Savings &#8595;</a>
+            <a href="#contact" class="btn-secondary">Request a Proposal</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="number">&lt;60s</div>
+                <div class="label">Per filing</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number">60%</div>
+                <div class="label">Cost savings</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number">28+</div>
+                <div class="label">Countries</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number">90%</div>
+                <div class="label">Faster onboarding</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Calculator -->
+    <section class="calculator-section" id="calculator">
+        <div class="section-label">Interactive Pricing</div>
+        <h2 class="section-title">See how much you could save</h2>
+        <p class="section-subtitle">Use the sliders below to model your annual application volumes and compare costs instantly.</p>
+
+        <div class="calculator-wrapper">
+            <div class="slider-group">
+                <div class="slider-header">
+                    <span class="slider-label">PWN Applications (per year)</span>
+                    <span class="slider-value" id="pwn-value">100</span>
+                </div>
+                <input type="range" id="pwn-slider" min="0" max="2000" value="100" step="10">
+            </div>
+
+            <div class="slider-group">
+                <div class="slider-header">
+                    <span class="slider-label">A1 / COC Applications (per year)</span>
+                    <span class="slider-value" id="a1-value">100</span>
+                </div>
+                <input type="range" id="a1-slider" min="0" max="2000" value="100" step="10">
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-card cozm">
+                    <div class="provider-name">The Cozm</div>
+                    <div class="total-cost" id="cozm-total">&pound;40,000</div>
+                    <div class="per-app">&pound;200 per application</div>
+                    <div class="cost-breakdown" id="cozm-breakdown">
+                        PWN: 100 &times; &pound;200 = &pound;20,000<br>
+                        A1/COC: 100 &times; &pound;200 = &pound;20,000
+                    </div>
+                </div>
+                <div class="comparison-card traditional">
+                    <div class="provider-name">Traditional Providers</div>
+                    <div class="total-cost" id="trad-total">&pound;100,000</div>
+                    <div class="per-app">&pound;500 per application</div>
+                    <div class="cost-breakdown" id="trad-breakdown">
+                        PWN: 100 &times; &pound;500 = &pound;50,000<br>
+                        A1/COC: 100 &times; &pound;500 = &pound;50,000
+                    </div>
+                </div>
+            </div>
+
+            <div class="savings-banner">
+                <div class="savings-amount" id="savings-amount">&pound;60,000</div>
+                <div class="savings-label">Annual savings with The Cozm</div>
+                <div class="savings-percent" id="savings-percent">60% less</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Cozm -->
+    <section id="why-cozm">
+        <div class="section-label">Why Procurement Teams Choose Cozm</div>
+        <h2 class="section-title">Built for value. Engineered for compliance.</h2>
+        <p class="section-subtitle">Traditional providers rely on manual processes and legacy systems. The Cozm is purpose-built automation&mdash;delivering better outcomes at a fundamentally lower cost.</p>
+
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="value-icon">&#163;</div>
+                <h3>Transparent, Predictable Pricing</h3>
+                <p>Fixed per-application pricing with no hidden fees, retainers, or hourly charges. Budget with confidence and eliminate cost overruns that plague traditional engagements.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">&#9889;</div>
+                <h3>60-Second Automated Filings</h3>
+                <p>What takes traditional providers days to process manually, The Cozm completes in under 60 seconds. Automated workflows eliminate bottlenecks and human error.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">&#128737;</div>
+                <h3>Compliance Risk Reduction</h3>
+                <p>AI-driven validation catches errors before submission. Predictive compliance identifies risks early&mdash;reducing penalties, fines, and costly remediation.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">&#127760;</div>
+                <h3>28+ Country Coverage</h3>
+                <p>Comprehensive EU Posted Worker Directive, social security, and tax compliance across all major jurisdictions&mdash;from a single platform with consistent quality.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">&#128200;</div>
+                <h3>Real-Time Reporting &amp; Audit Trail</h3>
+                <p>Full visibility into every filing with real-time dashboards. Complete audit trails for procurement governance, internal reviews, and regulatory inspections.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">&#128296;</div>
+                <h3>90% Faster Onboarding</h3>
+                <p>Go live in days, not months. No lengthy implementation projects or change management programmes. Start realising savings from day one.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+        <div style="text-align: center;">
+            <div class="section-label" style="text-align: center;">How It Works</div>
+            <h2 class="section-title" style="text-align: center;">From onboarding to filing in four simple steps</h2>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Connect</h3>
+                <p>Integrate with your existing HR and mobility systems. API-first architecture means no disruption to current workflows.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Configure</h3>
+                <p>Set your compliance rules, approval workflows, and reporting requirements. Tailored to your organisation's specific needs.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Automate</h3>
+                <p>The Cozm automatically generates and files PWN, A1, and COC applications. AI validates every submission before it goes out.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Monitor</h3>
+                <p>Track every filing in real time. Get alerts on status changes, upcoming deadlines, and potential compliance risks.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Procurement Benefits -->
+    <section id="procurement">
+        <div class="section-label">For Procurement</div>
+        <h2 class="section-title">The business case writes itself</h2>
+        <p class="section-subtitle">Purpose-built to meet the standards procurement teams demand&mdash;from transparent pricing to enterprise-grade security.</p>
+
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-check">&#10003;</div>
+                <div>
+                    <h4>No Minimum Commitment</h4>
+                    <p>Pay only for what you use. Scale up or down with your business travel patterns without renegotiating contracts.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">&#10003;</div>
+                <div>
+                    <h4>SOC 2 &amp; GDPR Compliant</h4>
+                    <p>Enterprise-grade security and data protection. Your employee data is handled with the highest standards of care.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">&#10003;</div>
+                <div>
+                    <h4>Dedicated Account Management</h4>
+                    <p>Named contacts who understand your business. Not a helpdesk ticket queue&mdash;real people who respond in hours, not days.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">&#10003;</div>
+                <div>
+                    <h4>SLA-Backed Service Levels</h4>
+                    <p>Contractual commitments on filing accuracy, processing times, and platform uptime. Measurable performance you can report on.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">&#10003;</div>
+                <div>
+                    <h4>Seamless Vendor Transition</h4>
+                    <p>Moving from a traditional provider? The Cozm handles the transition with zero disruption to your ongoing compliance obligations.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">&#10003;</div>
+                <div>
+                    <h4>Multi-Entity Support</h4>
+                    <p>Manage compliance across all your legal entities, subsidiaries, and geographies from a single contract and platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Comparison Table -->
+    <section id="compare">
+        <div class="section-label">Side-by-Side</div>
+        <h2 class="section-title">The Cozm vs Traditional Providers</h2>
+        <p class="section-subtitle">See how automation-first compliance stacks up against legacy approaches.</p>
+
+        <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Capability</th>
+                        <th>The Cozm</th>
+                        <th>Traditional Providers</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cost per PWN Application</td>
+                        <td>&pound;200</td>
+                        <td>&pound;500</td>
+                    </tr>
+                    <tr>
+                        <td>Cost per A1 / COC Application</td>
+                        <td>&pound;200</td>
+                        <td>&pound;500</td>
+                    </tr>
+                    <tr>
+                        <td>Processing Time</td>
+                        <td>Under 60 seconds</td>
+                        <td>3&ndash;5 business days</td>
+                    </tr>
+                    <tr>
+                        <td>Automated Filing</td>
+                        <td><span class="check-icon">&#10003; Full automation</span></td>
+                        <td><span class="cross-icon">&#10007; Manual process</span></td>
+                    </tr>
+                    <tr>
+                        <td>AI-Powered Validation</td>
+                        <td><span class="check-icon">&#10003; Pre-submission checks</span></td>
+                        <td><span class="cross-icon">&#10007; Human review only</span></td>
+                    </tr>
+                    <tr>
+                        <td>Real-Time Dashboard</td>
+                        <td><span class="check-icon">&#10003; Live tracking</span></td>
+                        <td><span class="cross-icon">&#10007; Email updates</span></td>
+                    </tr>
+                    <tr>
+                        <td>Onboarding Time</td>
+                        <td>Days</td>
+                        <td>Weeks to months</td>
+                    </tr>
+                    <tr>
+                        <td>Country Coverage</td>
+                        <td>28+ countries</td>
+                        <td>Varies by provider</td>
+                    </tr>
+                    <tr>
+                        <td>API Integration</td>
+                        <td><span class="check-icon">&#10003; RESTful API</span></td>
+                        <td><span class="cross-icon">&#10007; File-based exchange</span></td>
+                    </tr>
+                    <tr>
+                        <td>Pricing Model</td>
+                        <td>Fixed per-application</td>
+                        <td>Retainers + hourly rates</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="accent-line center"></div>
+        <div class="section-label">Ready to transform your compliance spend?</div>
+        <h2 class="section-title">Let's build your business case</h2>
+        <p class="section-subtitle">
+            See how The Cozm can reduce your downstream travel compliance costs while improving accuracy and speed. Our team will prepare a tailored proposal for your organisation.
+        </p>
+        <div class="cta-group">
+            <a href="https://www.thecozm.com" class="btn-primary" target="_blank">Visit thecozm.com</a>
+            <a href="mailto:hello@thecozm.com" class="btn-secondary">Email Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 The Cozm. Digital Acceleration of Global Mobility. | <a href="https://www.thecozm.com" target="_blank">thecozm.com</a></p>
+    </footer>
+
+    <!-- JavaScript for Pricing Calculator -->
+    <script>
+        const pwnSlider = document.getElementById('pwn-slider');
+        const a1Slider = document.getElementById('a1-slider');
+        const pwnValue = document.getElementById('pwn-value');
+        const a1Value = document.getElementById('a1-value');
+        const cozmTotal = document.getElementById('cozm-total');
+        const tradTotal = document.getElementById('trad-total');
+        const cozmBreakdown = document.getElementById('cozm-breakdown');
+        const tradBreakdown = document.getElementById('trad-breakdown');
+        const savingsAmount = document.getElementById('savings-amount');
+        const savingsPercent = document.getElementById('savings-percent');
+
+        function formatCurrency(amount) {
+            return '\u00A3' + amount.toLocaleString('en-GB');
+        }
+
+        function updateCalculator() {
+            const pwn = parseInt(pwnSlider.value);
+            const a1 = parseInt(a1Slider.value);
+
+            pwnValue.textContent = pwn.toLocaleString();
+            a1Value.textContent = a1.toLocaleString();
+
+            const cozmPwn = pwn * 200;
+            const cozmA1 = a1 * 200;
+            const cozmTotalVal = cozmPwn + cozmA1;
+
+            const tradPwn = pwn * 500;
+            const tradA1 = a1 * 500;
+            const tradTotalVal = tradPwn + tradA1;
+
+            const savings = tradTotalVal - cozmTotalVal;
+            const savingsPct = tradTotalVal > 0 ? Math.round((savings / tradTotalVal) * 100) : 0;
+
+            cozmTotal.textContent = formatCurrency(cozmTotalVal);
+            tradTotal.textContent = formatCurrency(tradTotalVal);
+
+            cozmBreakdown.innerHTML =
+                `PWN: ${pwn.toLocaleString()} \u00D7 \u00A3200 = ${formatCurrency(cozmPwn)}<br>` +
+                `A1/COC: ${a1.toLocaleString()} \u00D7 \u00A3200 = ${formatCurrency(cozmA1)}`;
+
+            tradBreakdown.innerHTML =
+                `PWN: ${pwn.toLocaleString()} \u00D7 \u00A3500 = ${formatCurrency(tradPwn)}<br>` +
+                `A1/COC: ${a1.toLocaleString()} \u00D7 \u00A3500 = ${formatCurrency(tradA1)}`;
+
+            savingsAmount.textContent = formatCurrency(savings);
+            savingsPercent.textContent = savingsPct + '% less';
+
+            // Update slider fill
+            updateSliderFill(pwnSlider);
+            updateSliderFill(a1Slider);
+        }
+
+        function updateSliderFill(slider) {
+            const min = slider.min;
+            const max = slider.max;
+            const val = slider.value;
+            const percentage = ((val - min) / (max - min)) * 100;
+            slider.style.background = `linear-gradient(to right, #40AEBC 0%, #40AEBC ${percentage}%, rgba(255,255,255,0.1) ${percentage}%, rgba(255,255,255,0.1) 100%)`;
+        }
+
+        pwnSlider.addEventListener('input', updateCalculator);
+        a1Slider.addEventListener('input', updateCalculator);
+
+        // Initial calculation
+        updateCalculator();
+    </script>
+
+</body>
+</html>
